@@ -300,7 +300,9 @@ def derive_skill_meta(skill_path: Path, source_dir: Path, source_kind: str) -> d
         "category": category,
         "sub": sub,
         "slug": slug,
-        "rel_path": str(rel),
+        # as_posix(), not str(): rel_path is rendered into docs tables and
+        # GitHub blob URLs, so it must use "/" regardless of the host OS.
+        "rel_path": rel.as_posix(),
     }
 
 
